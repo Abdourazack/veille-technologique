@@ -2,26 +2,31 @@ const html = document.documentElement;
 const themeToggle = document.getElementById("themeToggle");
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
-const scrollBtn = document.getElementById("scrollBtn");
-const backToTop = document.getElementById("backToTop");
 const navItems = document.querySelectorAll(".nav-links a");
 const revealElements = document.querySelectorAll(".reveal");
+const backToTop = document.getElementById("backToTop");
+const scrollBtn = document.getElementById("scrollBtn");
+const progressBar = document.getElementById("progressBar");
 
 /* =========================
-   THEME : dark / light
+   THEME TOGGLE
 ========================= */
 function applyTheme(theme) {
   html.setAttribute("data-theme", theme);
   localStorage.setItem("theme", theme);
 }
 
-const savedTheme = localStorage.getItem("theme");
-if (savedTheme) {
-  applyTheme(savedTheme);
-} else {
+(function initTheme() {
+  const savedTheme = localStorage.getItem("theme");
+
+  if (savedTheme) {
+    applyTheme(savedTheme);
+    return;
+  }
+
   const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
   applyTheme(prefersDark ? "dark" : "light");
-}
+})();
 
 themeToggle?.addEventListener("click", () => {
   const currentTheme = html.getAttribute("data-theme");
@@ -46,12 +51,26 @@ menuToggle?.addEventListener("click", () => {
   navLinks.classList.toggle("show");
 });
 
-/* fermer menu après clic */
 navItems.forEach(link => {
   link.addEventListener("click", () => {
+    menuToggle?.classList.remove("active");
+    navLinks?.classList.remove("show");
+  });
+});
+
+/* =========================
+   OUTSIDE CLICK MENU CLOSE
+========================= */
+document.addEventListener("click", (event) => {
+  if (!menuToggle || !navLinks) return;
+
+  const clickedInsideMenu = navLinks.contains(event.target);
+  const clickedOnToggle = menuToggle.contains(event.target);
+
+  if (!clickedInsideMenu && !clickedOnToggle) {
     menuToggle.classList.remove("active");
     navLinks.classList.remove("show");
-  });
+  }
 });
 
 /* =========================
@@ -80,7 +99,7 @@ function setActiveLink() {
 /* =========================
    REVEAL ON SCROLL
 ========================= */
-const observer = new IntersectionObserver((entries) => {
+const revealObserver = new IntersectionObserver((entries, observer) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       entry.target.classList.add("visible");
@@ -92,17 +111,12 @@ const observer = new IntersectionObserver((entries) => {
 });
 
 revealElements.forEach(element => {
-  observer.observe(element);
+  revealObserver.observe(element);
 });
 
 /* =========================
    BACK TO TOP
 ========================= */
-window.addEventListener("scroll", () => {
-  backToTop.classList.toggle("show", window.scrollY > 500);
-  setActiveLink();
-});
-
 backToTop?.addEventListener("click", () => {
   window.scrollTo({
     top: 0,
@@ -111,17 +125,29 @@ backToTop?.addEventListener("click", () => {
 });
 
 /* =========================
-   CLOSE MENU ON OUTSIDE CLICK
+   SCROLL PROGRESS BAR
 ========================= */
-document.addEventListener("click", (e) => {
-  const clickedInsideMenu = navLinks.contains(e.target);
-  const clickedToggle = menuToggle.contains(e.target);
+function updateProgressBar() {
+  if (!progressBar) return;
 
-  if (!clickedInsideMenu && !clickedToggle) {
-    menuToggle.classList.remove("active");
-    navLinks.classList.remove("show");
-  }
+  const scrollTop = window.scrollY;
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+
+  progressBar.style.width = `${progress}%`;
+}
+
+/* =========================
+   SCROLL EVENTS
+========================= */
+window.addEventListener("scroll", () => {
+  backToTop?.classList.toggle("show", window.scrollY > 500);
+  setActiveLink();
+  updateProgressBar();
 });
 
-/* initial call */
+/* =========================
+   INITIAL CALLS
+========================= */
 setActiveLink();
+updateProgressBar();

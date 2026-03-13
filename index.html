@@ -4,29 +4,35 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Veille technologique – Cloud Computing</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <meta
+    name="description"
+    content="Veille technologique sur le cloud computing réalisée par Adel ABDOURAZACK HARED pour l'année académique 2025-2026."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
-  >
+  />
+
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="progress-bar" id="progressBar"></div>
 
-  <!-- Background décor -->
-  <div class="bg-blur bg-blur-1"></div>
-  <div class="bg-blur bg-blur-2"></div>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
 
-  <!-- NAVBAR -->
   <nav class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="#" class="brand">
-        <span class="brand-logo">☁</span>
-        <span>Cloud Watch</span>
+    <div class="container nav-container">
+      <a href="#hero" class="brand">
+        <span class="brand-icon">☁</span>
+        <span class="brand-text">Cloud Watch</span>
       </a>
 
-      <div class="nav-actions">
+      <div class="nav-right">
         <button id="themeToggle" class="theme-toggle" aria-label="Changer le thème">
           <span class="theme-icon sun">☀</span>
           <span class="theme-icon moon">🌙</span>
@@ -39,399 +45,737 @@
         </button>
       </div>
 
-      <ul id="navLinks" class="nav-links">
+      <ul class="nav-links" id="navLinks">
         <li><a href="#intro">Introduction</a></li>
+        <li><a href="#definition">Définition</a></li>
+        <li><a href="#objectifs">Objectifs</a></li>
         <li><a href="#perimetre">Périmètre</a></li>
-        <li><a href="#methodo">Méthodologie</a></li>
+        <li><a href="#methodologie">Méthodologie</a></li>
         <li><a href="#axes">Axes</a></li>
-        <li><a href="#veille">Veille</a></li>
-        <li><a href="#analyse">Analyse</a></li>
-        <li><a href="#diffusion">Diffusion</a></li>
+        <li><a href="#resultats">Résultats</a></li>
+        <li><a href="#synthese">Synthèse</a></li>
+        <li><a href="#apports">Apports</a></li>
+        <li><a href="#perspectives">Perspectives</a></li>
         <li><a href="#sources">Sources</a></li>
         <li><a href="#conclusion">Conclusion</a></li>
       </ul>
     </div>
   </nav>
 
-  <!-- HERO -->
-  <header class="hero">
+  <header class="hero" id="hero">
     <div class="hero-overlay"></div>
 
-    <div class="hero-content container">
-      <div class="hero-badge">Veille technologique 2025–2026</div>
+    <div class="container hero-content reveal">
+      <span class="hero-badge">Veille technologique 2025–2026</span>
 
       <h1>
         Cloud Computing
-        <span class="gradient-text">veille stratégique</span>
+        <span class="gradient-text">Analyse, sécurité, conformité et durabilité</span>
       </h1>
 
-      <p class="hero-subtitle">
-        Analyse des évolutions récentes du cloud computing entre
-        <strong>le 09 septembre 2025</strong> et <strong>le 02 février 2026</strong>,
-        avec un focus sur les aspects techniques, sécuritaires,
-        réglementaires et environnementaux.
+      <p class="hero-text">
+        Site de diffusion d’une veille technologique réalisée par
+        <strong>Adel ABDOURAZACK HARED</strong> dans le cadre du
+        <strong>Bachelier en Informatique de gestion</strong> à l’<strong>IEPSM de Mouscron</strong>.
       </p>
 
-      <div class="hero-buttons">
-        <button id="scrollBtn" class="btn btn-primary">Découvrir la veille</button>
-        <a href="#sources" class="btn btn-secondary">Voir les sources</a>
+      <div class="hero-meta">
+        <div class="hero-meta-card glass">
+          <span class="meta-label">Période</span>
+          <strong>09/09/2025 → 12/02/2026</strong>
+        </div>
+
+        <div class="hero-meta-card glass">
+          <span class="meta-label">Encadrant</span>
+          <strong>Constantin Maes</strong>
+        </div>
+
+        <div class="hero-meta-card glass">
+          <span class="meta-label">Année</span>
+          <strong>2025–2026</strong>
+        </div>
       </div>
 
-      <div class="hero-stats">
-        <div class="stat-card glass">
-          <span class="stat-number">5</span>
-          <span class="stat-label">Axes étudiés</span>
-        </div>
-        <div class="stat-card glass">
-          <span class="stat-number">2025–2026</span>
-          <span class="stat-label">Période de veille</span>
-        </div>
-        <div class="stat-card glass">
-          <span class="stat-number">Web</span>
-          <span class="stat-label">Diffusion statique</span>
-        </div>
+      <div class="hero-actions">
+        <button id="scrollBtn" class="btn btn-primary">Découvrir la veille</button>
+        <a href="#sources" class="btn btn-secondary">Voir les sources</a>
       </div>
     </div>
   </header>
 
   <main>
-
-    <!-- INTRO -->
-    <section id="intro" class="section reveal">
+    <section class="section reveal" id="intro">
       <div class="container">
         <div class="section-heading">
           <span class="section-tag">01</span>
           <h2>Introduction</h2>
           <p>
-            Cette veille technologique est réalisée dans un cadre pédagogique et porte sur le
-            <strong>cloud computing</strong>, devenu incontournable dans la transformation numérique
-            des entreprises et des services publics.
+            Cette veille technologique porte sur le <strong>cloud computing</strong>, devenu un pilier central de
+            l’informatique moderne. Elle s’inscrit dans un cadre pédagogique et vise à analyser les évolutions récentes
+            du cloud ainsi que leurs impacts techniques, organisationnels, réglementaires et environnementaux.
           </p>
         </div>
 
-        <div class="content-box glass">
+        <div class="grid-2">
+          <article class="info-card">
+            <h3>Contexte général</h3>
+            <p>
+              Le cloud permet d’accéder à des ressources informatiques à la demande via Internet, sans posséder
+              l’infrastructure physique. Cette approche répond aux besoins de flexibilité, de rapidité de déploiement,
+              de disponibilité et de maîtrise des coûts.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <h3>Pourquoi le cloud est devenu central</h3>
+            <p>
+              Il soutient les grandes transformations actuelles : télétravail, applications web et mobiles,
+              cybersécurité, données massives, automatisation DevOps, intelligence artificielle et continuité
+              d’activité. Son adoption entraîne également de nouveaux enjeux : sécurité, souveraineté, FinOps et
+              durabilité.
+            </p>
+          </article>
+        </div>
+
+        <div class="quote-box glass">
           <p>
-            Elle a pour objectif d’identifier les tendances majeures du cloud,
-            de comprendre leurs impacts techniques et organisationnels, et d’évaluer
-            les enjeux actuels liés à la sécurité, à la souveraineté des données,
-            à l’intelligence artificielle et à l’environnement.
+            Le cloud computing n’est plus une simple solution d’hébergement : il constitue désormais un levier
+            stratégique de transformation numérique pour les organisations.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- PERIMETRE -->
-    <section id="perimetre" class="section reveal alt-section">
+    <section class="section alt-section reveal" id="definition">
       <div class="container">
         <div class="section-heading">
           <span class="section-tag">02</span>
-          <h2>Périmètre de la veille</h2>
+          <h2>Définition du cloud computing</h2>
           <p>
-            La veille couvre la période du <strong>9 septembre 2025 au 2 février 2026</strong>.
+            Une définition largement reconnue est celle du <strong>NIST</strong>, qui décrit le cloud comme un modèle
+            permettant un accès réseau pratique, ubiquitaire et à la demande à un ensemble partagé de ressources
+            configurables, provisionnées rapidement avec un minimum d’effort de gestion.
           </p>
         </div>
 
-        <div class="info-grid">
-          <div class="info-card">
-            <h3>Période étudiée</h3>
-            <p>
-              Une période suffisamment récente pour observer des tendances concrètes,
-              des annonces stratégiques et des évolutions marquantes dans l’écosystème cloud.
-            </p>
-          </div>
-
-          <div class="info-card">
-            <h3>Champ d’analyse</h3>
-            <p>
-              Le sujet couvre les plateformes cloud, la cybersécurité, l’IA dans le cloud,
-              l’impact environnemental et les questions de conformité et de souveraineté.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- METHODO -->
-    <section id="methodo" class="section reveal">
-      <div class="container">
-        <div class="section-heading">
-          <span class="section-tag">03</span>
-          <h2>Méthodologie de veille</h2>
-          <p>
-            La démarche repose sur une sélection de sources fiables, une collecte structurée
-            et une synthèse critique des informations.
-          </p>
-        </div>
-
-        <div class="cards four-cols">
+        <div class="cards five-cols">
           <article class="card modern-card">
-            <div class="card-icon">🎯</div>
-            <h3>Définition</h3>
-            <p>Définition du sujet, des objectifs et des axes de recherche prioritaires.</p>
-          </article>
-
-          <article class="card modern-card">
-            <div class="card-icon">🔎</div>
-            <h3>Collecte</h3>
-            <p>Recherche d’informations via des sources officielles, institutionnelles et techniques.</p>
-          </article>
-
-          <article class="card modern-card">
-            <div class="card-icon">🧠</div>
-            <h3>Analyse</h3>
-            <p>Tri, comparaison, validation et synthèse des informations recueillies.</p>
+            <div class="card-icon">⚡</div>
+            <h3>Libre-service à la demande</h3>
+            <p>Provisionnement rapide de ressources sans intervention humaine lourde.</p>
           </article>
 
           <article class="card modern-card">
             <div class="card-icon">🌐</div>
-            <h3>Diffusion</h3>
-            <p>Publication sur un site web statique clair, moderne et accessible.</p>
+            <h3>Accès réseau étendu</h3>
+            <p>Accès via Internet depuis différents appareils et différents contextes.</p>
+          </article>
+
+          <article class="card modern-card">
+            <div class="card-icon">🧩</div>
+            <h3>Mutualisation des ressources</h3>
+            <p>Ressources partagées entre plusieurs clients dans une logique multi-tenant.</p>
+          </article>
+
+          <article class="card modern-card">
+            <div class="card-icon">📈</div>
+            <h3>Élasticité rapide</h3>
+            <p>Ajustement automatique ou rapide des capacités selon la charge.</p>
+          </article>
+
+          <article class="card modern-card">
+            <div class="card-icon">💳</div>
+            <h3>Service mesuré</h3>
+            <p>Facturation selon l’usage réel des ressources consommées.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- AXES -->
-    <section id="axes" class="section reveal alt-section">
+    <section class="section reveal" id="justification">
       <div class="container">
         <div class="section-heading">
-          <span class="section-tag">04</span>
-          <h2>Axes de veille</h2>
+          <span class="section-tag">03</span>
+          <h2>Justification du choix du sujet</h2>
           <p>
-            Les axes sélectionnés permettent une lecture transversale des transformations actuelles du cloud computing.
+            Le choix du cloud computing s’explique par son importance stratégique dans l’informatique actuelle.
+            Aujourd’hui, une grande majorité des entreprises utilisent ou envisagent d’utiliser des solutions cloud
+            pour héberger leurs données, déployer leurs applications et exploiter des services avancés.
           </p>
         </div>
 
         <div class="cards">
           <article class="card modern-card border-glow">
-            <div class="card-icon">⚙</div>
-            <h3>Évolutions technologiques</h3>
-            <p>Multi-cloud, hybridation des infrastructures, edge computing, conteneurs et orchestration.</p>
+            <div class="card-icon">🚀</div>
+            <h3>Évolution rapide</h3>
+            <p>Nouveaux services, nouveaux modèles d’architecture, nouvelles pratiques et nouvelles réglementations.</p>
+          </article>
+
+          <article class="card modern-card border-glow">
+            <div class="card-icon">🔗</div>
+            <h3>Sujet transversal</h3>
+            <p>Le cloud touche la cybersécurité, les données, les réseaux, le développement et l’IA.</p>
+          </article>
+
+          <article class="card modern-card border-glow">
+            <div class="card-icon">🏢</div>
+            <h3>Importance en entreprise</h3>
+            <p>Il influence directement les choix de performance, de résilience et de gouvernance.</p>
+          </article>
+
+          <article class="card modern-card border-glow">
+            <div class="card-icon">⚖️</div>
+            <h3>Enjeux critiques</h3>
+            <p>Sécurité, souveraineté, dépendance fournisseur, coûts et impact environnemental.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt-section reveal" id="objectifs">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag">04</span>
+          <h2>Objectifs de la veille</h2>
+          <p>
+            L’objectif principal est de suivre et d’analyser l’évolution du cloud computing sur la période étudiée afin
+            de produire une synthèse structurée, cohérente et exploitable.
+          </p>
+        </div>
+
+        <div class="check-grid">
+          <div class="check-item">Suivre les tendances d’architecture : hybride, multi-cloud, cloud-native, conteneurs</div>
+          <div class="check-item">Identifier les bonnes pratiques de sécurité : IAM, chiffrement, Zero Trust, posture</div>
+          <div class="check-item">Comprendre les enjeux de conformité : RGPD, recommandations, contrats</div>
+          <div class="check-item">Analyser la gouvernance des coûts : FinOps, rightsizing, optimisation</div>
+          <div class="check-item">Intégrer la dimension environnementale : Green IT, durabilité, data centers</div>
+          <div class="check-item">Proposer des recommandations opérationnelles applicables à des projets réels</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="perimetre">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag">05</span>
+          <h2>Périmètre de la veille</h2>
+          <p>
+            Le périmètre précise ce qui est observé, sur quelle période, à partir de quelles sources et dans quels
+            domaines du cloud computing.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="info-card">
+            <h3>Période</h3>
+            <p><strong>Du 09 septembre 2025 au 12 février 2026</strong>.</p>
+          </article>
+
+          <article class="info-card">
+            <h3>Périmètre technique</h3>
+            <p>IaaS, PaaS, SaaS, sécurité cloud, gouvernance, souveraineté, durabilité, IA & cloud, cloud-native.</p>
+          </article>
+
+          <article class="info-card">
+            <h3>Périmètre géographique</h3>
+            <p>Focus Europe / France pour la réglementation et la souveraineté, avec ouverture vers les acteurs mondiaux.</p>
+          </article>
+        </div>
+
+        <div class="content-panel">
+          <h3>Ciblage et mots-clés</h3>
+          <div class="keywords">
+            <span>Zero Trust</span>
+            <span>IAM cloud</span>
+            <span>cloud security posture</span>
+            <span>KMS</span>
+            <span>WAF</span>
+            <span>CSPM</span>
+            <span>cloud hybride</span>
+            <span>multi-cloud</span>
+            <span>Kubernetes</span>
+            <span>cloud-native</span>
+            <span>IaC</span>
+            <span>RGPD cloud</span>
+            <span>cloud souverain</span>
+            <span>FinOps</span>
+            <span>cloud cost optimization</span>
+            <span>rightsizing</span>
+            <span>green cloud</span>
+            <span>cloud sustainability</span>
+            <span>MLOps</span>
+            <span>cloud AI services</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt-section reveal" id="methodologie">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag">06</span>
+          <h2>Méthodologie de veille</h2>
+          <p>
+            La veille repose sur une méthode structurée combinant collecte, centralisation, tri, notation et diffusion.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <h3>1. Définition du sujet</h3>
+              <p>Délimitation du sujet, choix des axes thématiques et cadrage de la période de veille.</p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <h3>2. Collecte des informations</h3>
+              <p>
+                Utilisation de sources institutionnelles, documentations officielles, blogs techniques, sites
+                spécialisés et outils de veille.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <h3>3. Centralisation</h3>
+              <p>Organisation des ressources dans Google Sheets afin de conserver les liens, résumés, dates et notes.</p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <h3>4. Analyse et notation</h3>
+              <p>Évaluation de chaque ressource selon des critères de pertinence, fiabilité, récence et applicabilité.</p>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <h3>5. Synthèse et diffusion</h3>
+              <p>Production d’un rapport structuré et diffusion des résultats via un site web statique moderne.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="grid-2 top-gap">
+          <article class="info-card">
+            <h3>Sources et outils</h3>
+            <ul class="clean-list">
+              <li>CNIL</li>
+              <li>NIST</li>
+              <li>CISA</li>
+              <li>ANSSI / SecNumCloud</li>
+              <li>AWS / Azure / Google Cloud</li>
+              <li>Blogs engineering, Kubernetes, observabilité</li>
+              <li>Google Alerts</li>
+              <li>Flux RSS</li>
+              <li>Google Sheets / Notion</li>
+            </ul>
+          </article>
+
+          <article class="info-card">
+            <h3>Critères de tri et notation</h3>
+            <ul class="clean-list">
+              <li><strong>Pertinence :</strong> correspondance avec un axe de veille</li>
+              <li><strong>Fiabilité :</strong> source officielle, institutionnelle ou technique</li>
+              <li><strong>Récence :</strong> publication dans la période observée</li>
+              <li><strong>Valeur technique :</strong> niveau de détail et applicabilité</li>
+              <li><strong>Applicabilité :</strong> utilité pour un projet réel</li>
+              <li><strong>Notation /10 :</strong> de contenu superficiel à documentation de référence</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="content-panel top-gap">
+          <h3>Pourquoi Google Sheets est un bon support de veille</h3>
+          <div class="cards">
+            <article class="card modern-card small-card">
+              <div class="card-icon">📚</div>
+              <h4>Centralisation</h4>
+              <p>Toutes les ressources sont regroupées au même endroit.</p>
+            </article>
+            <article class="card modern-card small-card">
+              <div class="card-icon">🧾</div>
+              <h4>Traçabilité</h4>
+              <p>Conservation de la date, de la source, du lien, de l’axe et de la note.</p>
+            </article>
+            <article class="card modern-card small-card">
+              <div class="card-icon">🔍</div>
+              <h4>Tri et filtrage</h4>
+              <p>Recherche par axe, fournisseur, date ou statut.</p>
+            </article>
+            <article class="card modern-card small-card">
+              <div class="card-icon">📊</div>
+              <h4>Évaluation</h4>
+              <p>Application d’une grille de notation simple et cohérente.</p>
+            </article>
+            <article class="card modern-card small-card">
+              <div class="card-icon">♻️</div>
+              <h4>Évolution continue</h4>
+              <p>Mise à jour facile sans casser la structure du rapport.</p>
+            </article>
+            <article class="card modern-card small-card">
+              <div class="card-icon">✅</div>
+              <h4>Preuve de méthode</h4>
+              <p>Livrable concret démontrant un travail régulier et structuré.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="axes">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag">07</span>
+          <h2>Axes thématiques retenus</h2>
+          <p>
+            La veille est organisée autour de six axes complémentaires couvrant les dimensions techniques,
+            sécuritaires, réglementaires, économiques et environnementales du cloud.
+          </p>
+        </div>
+
+        <div class="cards">
+          <article class="card modern-card border-glow">
+            <div class="card-icon">🏗️</div>
+            <h3>Axe 1</h3>
+            <p><strong>Architectures cloud-native & multi-cloud</strong></p>
           </article>
 
           <article class="card modern-card border-glow">
             <div class="card-icon">🔐</div>
-            <h3>Sécurité cloud</h3>
-            <p>Zero Trust, sécurisation des accès, chiffrement, protection des données et gouvernance.</p>
-          </article>
-
-          <article class="card modern-card border-glow">
-            <div class="card-icon">🤖</div>
-            <h3>IA & Cloud</h3>
-            <p>Services IA managés, automatisation, modèles génératifs et accélération des traitements.</p>
-          </article>
-
-          <article class="card modern-card border-glow">
-            <div class="card-icon">🌱</div>
-            <h3>Cloud & environnement</h3>
-            <p>Green IT, efficacité énergétique, durabilité et optimisation des data centers.</p>
+            <h3>Axe 2</h3>
+            <p><strong>Sécurité cloud : Zero Trust, IAM, chiffrement, posture</strong></p>
           </article>
 
           <article class="card modern-card border-glow">
             <div class="card-icon">🇪🇺</div>
-            <h3>Souveraineté</h3>
-            <p>RGPD, localisation des données, cloud européen et maîtrise stratégique des infrastructures.</p>
+            <h3>Axe 3</h3>
+            <p><strong>Conformité, RGPD & souveraineté</strong></p>
+          </article>
+
+          <article class="card modern-card border-glow">
+            <div class="card-icon">💸</div>
+            <h3>Axe 4</h3>
+            <p><strong>FinOps & gouvernance des coûts</strong></p>
+          </article>
+
+          <article class="card modern-card border-glow">
+            <div class="card-icon">🌱</div>
+            <h3>Axe 5</h3>
+            <p><strong>Green IT & durabilité</strong></p>
+          </article>
+
+          <article class="card modern-card border-glow">
+            <div class="card-icon">🤖</div>
+            <h3>Axe 6</h3>
+            <p><strong>IA & services managés</strong></p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- VEILLE -->
-    <section id="veille" class="section reveal">
+    <section class="section alt-section reveal" id="resultats">
       <div class="container">
         <div class="section-heading">
-          <span class="section-tag">05</span>
-          <h2>Résultats détaillés de la veille</h2>
+          <span class="section-tag">08</span>
+          <h2>Résultats de veille par axes</h2>
           <p>
-            Chaque axe met en lumière une tendance forte du cloud computing contemporain.
+            Les résultats montrent une convergence forte entre innovation technique, sécurité, conformité, gouvernance
+            et responsabilité environnementale.
           </p>
         </div>
 
-        <div class="cards">
-          <article class="card result-card">
-            <div class="card-top">
-              <span class="pill">Technologie</span>
-              <span class="emoji">⚙</span>
+        <div class="results-grid">
+          <article class="result-card">
+            <div class="result-top">
+              <span class="pill">Axe 1</span>
+              <span class="emoji">🏗️</span>
             </div>
-            <h3>Évolutions technologiques</h3>
+            <h3>Architectures cloud-native & multi-cloud</h3>
             <p>
-              L’adoption du <strong>multi-cloud</strong> et des architectures hybrides se confirme,
-              avec une montée en puissance des conteneurs et des environnements distribués.
+              Les approches hybrides et multi-cloud se généralisent. Les organisations combinent cloud public, cloud
+              privé, SaaS et parfois on-premise pour répondre à des besoins de résilience, de localisation des données
+              et d’optimisation des coûts.
             </p>
-            <div class="card-links">
-              <a href="https://aws.amazon.com/what-is-cloud-computing/" target="_blank">AWS</a>
-              <a href="https://cloud.google.com/architecture" target="_blank">Google Cloud</a>
-            </div>
+            <ul class="mini-list">
+              <li>Microservices, conteneurs et Kubernetes</li>
+              <li>Infrastructure as Code et automatisation</li>
+              <li>Complexité accrue sur l’observabilité et la gouvernance</li>
+            </ul>
           </article>
 
-          <article class="card result-card">
-            <div class="card-top">
-              <span class="pill">Sécurité</span>
+          <article class="result-card">
+            <div class="result-top">
+              <span class="pill">Axe 2</span>
               <span class="emoji">🔐</span>
             </div>
             <h3>Sécurité cloud</h3>
             <p>
-              Le modèle <strong>Zero Trust</strong> s’impose progressivement comme référence
-              pour mieux contrôler les accès et limiter les risques dans les environnements cloud.
+              La sécurité cloud repose de plus en plus sur l’identité. Le modèle Zero Trust s’impose avec une
+              généralisation des pratiques de MFA, de moindre privilège, de chiffrement et de contrôle continu.
             </p>
-            <div class="card-links">
-              <a href="https://www.microsoft.com/security/business/zero-trust" target="_blank">Microsoft</a>
-              <a href="https://www.cisa.gov/cloud-security" target="_blank">CISA</a>
-            </div>
+            <ul class="mini-list">
+              <li>IAM strict et RBAC / ABAC</li>
+              <li>Chiffrement en transit et au repos</li>
+              <li>Logs centralisés, SIEM, CSPM, PRA testés</li>
+            </ul>
           </article>
 
-          <article class="card result-card">
-            <div class="card-top">
-              <span class="pill">Intelligence artificielle</span>
-              <span class="emoji">🤖</span>
-            </div>
-            <h3>IA & Cloud</h3>
-            <p>
-              Les services cloud intègrent massivement l’IA, ce qui facilite
-              le déploiement d’outils prédictifs, génératifs et analytiques.
-            </p>
-            <div class="card-links">
-              <a href="https://cloud.google.com/ai" target="_blank">Google AI</a>
-              <a href="https://aws.amazon.com/machine-learning/" target="_blank">AWS ML</a>
-            </div>
-          </article>
-
-          <article class="card result-card">
-            <div class="card-top">
-              <span class="pill">Durabilité</span>
-              <span class="emoji">🌱</span>
-            </div>
-            <h3>Cloud & environnement</h3>
-            <p>
-              Les grands acteurs investissent dans l’optimisation énergétique,
-              la réduction de l’empreinte carbone et l’efficacité de leurs data centers.
-            </p>
-            <div class="card-links">
-              <a href="https://sustainability.google/" target="_blank">Google</a>
-              <a href="https://www.microsoft.com/sustainability" target="_blank">Microsoft</a>
-            </div>
-          </article>
-
-          <article class="card result-card">
-            <div class="card-top">
-              <span class="pill">Conformité</span>
+          <article class="result-card">
+            <div class="result-top">
+              <span class="pill">Axe 3</span>
               <span class="emoji">🇪🇺</span>
             </div>
-            <h3>Souveraineté</h3>
+            <h3>Conformité, RGPD & souveraineté</h3>
             <p>
-              Les enjeux de localisation des données et de souveraineté numérique renforcent
-              l’intérêt pour les solutions de cloud souverain européen.
+              Les obligations réglementaires imposent un cadrage juridique et technique précis. La localisation des
+              données, la traçabilité, les clauses contractuelles et la souveraineté numérique deviennent des critères
+              structurants.
             </p>
-            <div class="card-links">
-              <a href="https://www.cnil.fr/fr/cloud-computing" target="_blank">CNIL</a>
-              <a href="https://www.ovhcloud.com/fr/sovereign-cloud/" target="_blank">OVHcloud</a>
+            <ul class="mini-list">
+              <li>Rôles RGPD et relation de sous-traitance</li>
+              <li>Auditabilité et contrôle des sous-traitants secondaires</li>
+              <li>Cloud souverain et cloud de confiance</li>
+            </ul>
+          </article>
+
+          <article class="result-card">
+            <div class="result-top">
+              <span class="pill">Axe 4</span>
+              <span class="emoji">💸</span>
             </div>
+            <h3>FinOps & gouvernance des coûts</h3>
+            <p>
+              Le cloud n’est pas automatiquement moins coûteux. Sans pilotage, les dépenses augmentent rapidement. Le
+              FinOps apparaît comme une démarche de gouvernance continue entre les équipes techniques, métiers et
+              financières.
+            </p>
+            <ul class="mini-list">
+              <li>Budgets, alertes et tagging obligatoire</li>
+              <li>Rightsizing, autoscaling et extinction auto</li>
+              <li>Réduction des coûts réseau, stockage et environnements inutilisés</li>
+            </ul>
+          </article>
+
+          <article class="result-card">
+            <div class="result-top">
+              <span class="pill">Axe 5</span>
+              <span class="emoji">🌱</span>
+            </div>
+            <h3>Green IT & durabilité</h3>
+            <p>
+              L’impact environnemental du cloud dépend fortement des choix d’architecture et de gouvernance des
+              données. La durabilité devient un critère de décision technique et stratégique.
+            </p>
+            <ul class="mini-list">
+              <li>Éviter le sur-provisionnement</li>
+              <li>Optimiser le cycle de vie des données</li>
+              <li>Réduire les transferts inutiles et choisir les régions adaptées</li>
+            </ul>
+          </article>
+
+          <article class="result-card">
+            <div class="result-top">
+              <span class="pill">Axe 6</span>
+              <span class="emoji">🤖</span>
+            </div>
+            <h3>IA & services managés</h3>
+            <p>
+              Le cloud accélère les usages de l’IA grâce aux services managés. Mais cette accélération s’accompagne de
+              nouvelles contraintes : coûts GPU, gouvernance des modèles, sécurité des données et risques de dépendance
+              fournisseur.
+            </p>
+            <ul class="mini-list">
+              <li>Chatbots internes, classification, résumé, détection d’anomalies</li>
+              <li>MLOps et plateformes data managées</li>
+              <li>Encadrement nécessaire des données sensibles</li>
+            </ul>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ANALYSE -->
-    <section id="analyse" class="section reveal alt-section">
-      <div class="container">
-        <div class="section-heading">
-          <span class="section-tag">06</span>
-          <h2>Analyse transversale</h2>
-        </div>
-
-        <div class="analysis-panel glass">
-          <p>
-            Le cloud computing s’impose comme un <strong>pilier stratégique</strong> de la transformation numérique.
-            Son évolution ne se limite plus à la mise à disposition d’infrastructures à la demande :
-            il devient un écosystème global mêlant innovation, performance, sécurité, intelligence artificielle,
-            conformité réglementaire et responsabilité environnementale.
-          </p>
-          <p>
-            Cette convergence montre que les choix liés au cloud ne sont plus uniquement techniques :
-            ils engagent également des dimensions économiques, juridiques et géopolitiques.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- DIFFUSION -->
-    <section id="diffusion" class="section reveal">
-      <div class="container">
-        <div class="section-heading">
-          <span class="section-tag">07</span>
-          <h2>Choix de la diffusion</h2>
-        </div>
-
-        <div class="info-grid">
-          <div class="info-card">
-            <h3>Pourquoi un site statique ?</h3>
-            <p>
-              Le site statique permet une diffusion claire, durable, rapide et indépendante,
-              tout en mettant en valeur les compétences en HTML, CSS et JavaScript.
-            </p>
-          </div>
-
-          <div class="info-card">
-            <h3>Améliorations possibles</h3>
-            <p>
-              Une évolution future pourrait intégrer l’automatisation de la collecte,
-              des visualisations de données, un tableau de bord et une mise à jour dynamique.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SOURCES -->
-    <section id="sources" class="section reveal alt-section">
-      <div class="container">
-        <div class="section-heading">
-          <span class="section-tag">08</span>
-          <h2>Sources utilisées</h2>
-          <p>Sources officielles et institutionnelles mobilisées dans cette veille.</p>
-        </div>
-
-        <div class="sources-list">
-          <a class="source-item" href="https://aws.amazon.com" target="_blank">AWS</a>
-          <a class="source-item" href="https://cloud.google.com" target="_blank">Google Cloud</a>
-          <a class="source-item" href="https://azure.microsoft.com" target="_blank">Microsoft Azure</a>
-          <a class="source-item" href="https://www.cnil.fr" target="_blank">CNIL</a>
-          <a class="source-item" href="https://www.ovhcloud.com" target="_blank">OVHcloud</a>
-          <a class="source-item" href="https://www.cisa.gov" target="_blank">CISA</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONCLUSION -->
-    <section id="conclusion" class="section reveal">
+    <section class="section reveal" id="synthese">
       <div class="container">
         <div class="section-heading">
           <span class="section-tag">09</span>
-          <h2>Conclusion</h2>
+          <h2>Rapport de synthèse</h2>
+          <p>
+            Les grandes tendances observées sur la période étudiée montrent que le cloud évolue vers des architectures
+            plus distribuées, plus pilotées et plus contraintes par la sécurité et la conformité.
+          </p>
         </div>
 
-        <div class="content-box glass">
-          <p>
-            Cette veille a permis d’identifier les principales tendances du cloud computing
-            et de mieux comprendre les enjeux actuels et futurs qui y sont associés.
-            Le cloud apparaît désormais comme un levier central d’innovation,
-            mais aussi comme un domaine nécessitant une vigilance constante
-            sur les plans de la sécurité, de la réglementation et de la durabilité.
-          </p>
+        <div class="synthesis-grid">
+          <article class="info-card">
+            <h3>Vers des architectures plus distribuées</h3>
+            <p>Le multi-cloud et les approches hybrides renforcent le besoin de standardisation, d’automatisation et d’observabilité.</p>
+          </article>
+
+          <article class="info-card">
+            <h3>Sécurité = condition d’adoption</h3>
+            <p>IAM, Zero Trust, chiffrement, logs et maîtrise des configurations deviennent centraux.</p>
+          </article>
+
+          <article class="info-card">
+            <h3>Conformité et souveraineté renforcées</h3>
+            <p>Le cadrage juridique et technique devient indispensable pour protéger les données et limiter les risques.</p>
+          </article>
+
+          <article class="info-card">
+            <h3>Gouvernance des coûts indispensable</h3>
+            <p>Le FinOps devient une compétence clé pour maîtriser les dépenses cloud dans la durée.</p>
+          </article>
+
+          <article class="info-card">
+            <h3>Durabilité comme critère de décision</h3>
+            <p>L’optimisation énergétique et la rationalisation des ressources deviennent des dimensions stratégiques.</p>
+          </article>
         </div>
       </div>
     </section>
 
+    <section class="section alt-section reveal" id="apports">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag">10</span>
+          <h2>Apports personnels de la veille</h2>
+          <p>
+            Cette veille a permis de développer à la fois une meilleure compréhension technique du cloud et une méthode
+            de travail structurée.
+          </p>
+        </div>
+
+        <div class="check-grid">
+          <div class="check-item">Mieux comprendre les logiques d’architecture cloud modernes</div>
+          <div class="check-item">Identifier les bonnes pratiques de sécurisation des environnements cloud</div>
+          <div class="check-item">Analyser les enjeux réglementaires, économiques et stratégiques</div>
+          <div class="check-item">Structurer une méthodologie de collecte et d’analyse via Google Sheets</div>
+          <div class="check-item">Développer une capacité de synthèse critique des sources</div>
+          <div class="check-item">Produire un livrable web clair, moderne et professionnel</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="perspectives">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag">11</span>
+          <h2>Perspectives d’évolution</h2>
+          <p>
+            Plusieurs thématiques mériteront un suivi renforcé à court et moyen terme.
+          </p>
+        </div>
+
+        <div class="cards">
+          <article class="card modern-card">
+            <div class="card-icon">🧠</div>
+            <h3>IA dans le cloud</h3>
+            <p>Montée en puissance des services génératifs, vectoriels et MLOps intégrés aux plateformes cloud.</p>
+          </article>
+
+          <article class="card modern-card">
+            <div class="card-icon">📜</div>
+            <h3>Évolutions réglementaires</h3>
+            <p>Suivi des cadres européens sur la donnée, la souveraineté et la conformité des services numériques.</p>
+          </article>
+
+          <article class="card modern-card">
+            <div class="card-icon">⚡</div>
+            <h3>Optimisation énergétique</h3>
+            <p>Mesure et réduction de l’empreinte énergétique des infrastructures et des usages cloud.</p>
+          </article>
+
+          <article class="card modern-card">
+            <div class="card-icon">📡</div>
+            <h3>Modèles hybrides et edge</h3>
+            <p>Développement de combinaisons entre cloud public, cloud privé, edge computing et on-premise.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt-section reveal" id="sources">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag">12</span>
+          <h2>Sources utilisées</h2>
+          <p>Les sources mobilisées sont institutionnelles, techniques et spécialisées.</p>
+        </div>
+
+        <div class="sources-grid">
+          <a href="https://aws.amazon.com" target="_blank" rel="noopener noreferrer" class="source-item">AWS</a>
+          <a href="https://cloud.google.com" target="_blank" rel="noopener noreferrer" class="source-item">Google Cloud</a>
+          <a href="https://azure.microsoft.com" target="_blank" rel="noopener noreferrer" class="source-item">Microsoft Azure</a>
+          <a href="https://www.ovhcloud.com" target="_blank" rel="noopener noreferrer" class="source-item">OVHcloud</a>
+          <a href="https://www.cnil.fr" target="_blank" rel="noopener noreferrer" class="source-item">CNIL</a>
+          <a href="https://www.cisa.gov" target="_blank" rel="noopener noreferrer" class="source-item">CISA</a>
+          <a href="https://www.nist.gov" target="_blank" rel="noopener noreferrer" class="source-item">NIST</a>
+          <a href="https://cyber.gouv.fr" target="_blank" rel="noopener noreferrer" class="source-item">ANSSI</a>
+          <a href="https://www.finops.org" target="_blank" rel="noopener noreferrer" class="source-item">FinOps Foundation</a>
+          <a href="https://kubernetes.io" target="_blank" rel="noopener noreferrer" class="source-item">Kubernetes</a>
+          <a href="https://www.cncf.io" target="_blank" rel="noopener noreferrer" class="source-item">CNCF</a>
+          <a href="https://www.zdnet.fr" target="_blank" rel="noopener noreferrer" class="source-item">ZDNet</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="conclusion">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-tag">13</span>
+          <h2>Conclusion</h2>
+        </div>
+
+        <div class="conclusion-box glass">
+          <p>
+            Cette veille technologique, menée du <strong>09 septembre 2025</strong> au
+            <strong>12 février 2026</strong>, a permis d’analyser les évolutions majeures du cloud computing et
+            d’identifier leurs impacts techniques, organisationnels et stratégiques.
+          </p>
+
+          <p>
+            Le cloud ne constitue plus une simple option technologique, mais un levier stratégique majeur pour les
+            organisations. Sa maîtrise nécessite des compétences techniques, une gouvernance rigoureuse et une capacité
+            d’anticipation continue.
+          </p>
+
+          <p>
+            Cette veille confirme que la combinaison
+            <strong>architecture – sécurité – conformité – coûts – durabilité</strong>
+            est désormais indissociable dans toute réflexion autour du cloud computing.
+          </p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
     <div class="container footer-content">
-      <p>Veille technologique – Cloud Computing | 2025–2026</p>
-      <p>Projet web pédagogique • Design moderne responsive</p>
+      <div>
+        <h3>Veille technologique – Cloud Computing</h3>
+        <p>Réalisé par Adel ABDOURAZACK HARED</p>
+        <p>Bachelier Informatique de gestion – IEPSM de Mouscron</p>
+      </div>
+
+      <div>
+        <p>Encadrant : Constantin Maes</p>
+        <p>Année académique : 2025–2026</p>
+        <p>Date du dossier : 12/02/2026</p>
+      </div>
     </div>
   </footer>
 
-  <button id="backToTop" aria-label="Retour en haut">↑</button>
+  <button id="backToTop" class="back-to-top" aria-label="Retour en haut">↑</button>
 
   <script src="script.js"></script>
 </body>
