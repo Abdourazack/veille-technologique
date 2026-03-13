@@ -1,65 +1,127 @@
-/* Scroll hero */
-document.getElementById("scrollBtn")?.addEventListener("click", () => {
-  document.querySelector("#intro").scrollIntoView({ behavior: "smooth" });
-});
-
-/* Burger menu */
+const html = document.documentElement;
+const themeToggle = document.getElementById("themeToggle");
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
+const scrollBtn = document.getElementById("scrollBtn");
+const backToTop = document.getElementById("backToTop");
+const navItems = document.querySelectorAll(".nav-links a");
+const revealElements = document.querySelectorAll(".reveal");
 
-menuToggle.addEventListener("click", () => {
+/* =========================
+   THEME : dark / light
+========================= */
+function applyTheme(theme) {
+  html.setAttribute("data-theme", theme);
+  localStorage.setItem("theme", theme);
+}
+
+const savedTheme = localStorage.getItem("theme");
+if (savedTheme) {
+  applyTheme(savedTheme);
+} else {
+  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  applyTheme(prefersDark ? "dark" : "light");
+}
+
+themeToggle?.addEventListener("click", () => {
+  const currentTheme = html.getAttribute("data-theme");
+  const newTheme = currentTheme === "dark" ? "light" : "dark";
+  applyTheme(newTheme);
+});
+
+/* =========================
+   SCROLL HERO BUTTON
+========================= */
+scrollBtn?.addEventListener("click", () => {
+  document.querySelector("#intro")?.scrollIntoView({
+    behavior: "smooth"
+  });
+});
+
+/* =========================
+   BURGER MENU
+========================= */
+menuToggle?.addEventListener("click", () => {
   menuToggle.classList.toggle("active");
   navLinks.classList.toggle("show");
 });
 
-/* Active nav link */
-const navItems = document.querySelectorAll("nav a");
+/* fermer menu après clic */
+navItems.forEach(link => {
+  link.addEventListener("click", () => {
+    menuToggle.classList.remove("active");
+    navLinks.classList.remove("show");
+  });
+});
 
-window.addEventListener("scroll", () => {
-  let current = "";
+/* =========================
+   ACTIVE NAV LINK
+========================= */
+function setActiveLink() {
+  let currentSection = "";
+
   document.querySelectorAll("section").forEach(section => {
-    if (scrollY >= section.offsetTop - 150) {
-      current = section.id;
+    const sectionTop = section.offsetTop - 180;
+    const sectionHeight = section.offsetHeight;
+
+    if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
+      currentSection = section.getAttribute("id");
     }
   });
 
-  navItems.forEach(a => {
-    a.classList.remove("active");
-    if (a.getAttribute("href") === `#${current}`) {
-      a.classList.add("active");
+  navItems.forEach(link => {
+    link.classList.remove("active");
+    if (link.getAttribute("href") === `#${currentSection}`) {
+      link.classList.add("active");
     }
   });
-});
+}
 
-/* Scroll reveal */
-const sections = document.querySelectorAll(".section");
-
-const observer = new IntersectionObserver(entries => {
+/* =========================
+   REVEAL ON SCROLL
+========================= */
+const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
-    if (entry.isIntersecting) entry.target.classList.add("visible");
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
   });
-}, { threshold: 0.15 });
-
-sections.forEach(section => {
-  section.classList.add("hidden");
-  observer.observe(section);
+}, {
+  threshold: 0.15
 });
 
-/* Back to top */
-const backToTop = document.getElementById("backToTop");
+revealElements.forEach(element => {
+  observer.observe(element);
+});
 
+/* =========================
+   BACK TO TOP
+========================= */
 window.addEventListener("scroll", () => {
-  backToTop.classList.toggle("show", window.scrollY > 400);
+  backToTop.classList.toggle("show", window.scrollY > 500);
+  setActiveLink();
 });
 
-backToTop.addEventListener("click", () => {
-  window.scrollTo({ top: 0, behavior: "smooth" });
+backToTop?.addEventListener("click", () => {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 });
 
-/* Inject animation CSS */
-document.head.insertAdjacentHTML("beforeend", `
-<style>
-.hidden { opacity:0; transform:translateY(40px); }
-.visible { opacity:1; transform:translateY(0); transition:.8s; }
-</style>
-`);
+/* =========================
+   CLOSE MENU ON OUTSIDE CLICK
+========================= */
+document.addEventListener("click", (e) => {
+  const clickedInsideMenu = navLinks.contains(e.target);
+  const clickedToggle = menuToggle.contains(e.target);
+
+  if (!clickedInsideMenu && !clickedToggle) {
+    menuToggle.classList.remove("active");
+    navLinks.classList.remove("show");
+  }
+});
+
+/* initial call */
+setActiveLink();
